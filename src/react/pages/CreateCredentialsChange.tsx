@@ -94,7 +94,7 @@ const CreateCredentialsChange = () => {
       { creatingCredentialsChange ? (
         <Loader message="Creating your BLS to execution change file." />
       ) : (
-        <div className="tw-flex tw-flex-col tw-items-center tw-gap-4">
+        <div className="flex flex-col items-center gap-4">
           <Typography>Choose a folder where we should save your BLS to execution change file.</Typography>
 
           <FolderSelector onFolderSelect={onFolderSelect} />

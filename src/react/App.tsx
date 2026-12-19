@@ -24,7 +24,7 @@ import theme from "./theme";
  */
 const Layout: FC = (): ReactElement => (
   <GlobalContextWrapper>
-    <main className="tw-flex tw-flex-col tw-h-[100vh]">
+    <main className="flex flex-col h-[100vh]">
       <OnlineDetector />
       <Outlet />
       <VersionFooter />
@@ -87,7 +87,7 @@ const router = createHashRouter([
 
 const App: FC = (): ReactElement => {
   return (
-    <StyledEngineProvider injectFirst>
+    <StyledEngineProvider enableCssLayer>
       <ThemeProvider theme={theme}>
         <CssBaseline />
         <RouterProvider router={router} />

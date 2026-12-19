@@ -92,12 +92,12 @@ const MnemonicImport = () => {
       timelineItems={usingBTEC ? BTECFlow : ExistingMnemonicFlow}
       title="Import Secret Recovery Phrase"
     >
-      <div className="tw-px-20">
+      <div className="px-20">
         { validatingMnemonic ? (
           <Loader message="Validating secret recovery phrase..." />
         ) : (
           <TextField
-            className="tw-mr-2"
+            className="mr-2"
             id="mnemonic-input"
             label="Type your Secret Recovery Phrase here"
             multiline

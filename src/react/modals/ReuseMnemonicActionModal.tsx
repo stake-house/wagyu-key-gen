@@ -16,16 +16,16 @@ interface ReuseMnemonicActionModalParams {
  */
 const ReuseMnemonicActionModal = ({ onClose, onSubmit, showModal}: ReuseMnemonicActionModalParams) => (
   <WagyuModal
-    className="tw-w-[560px] tw-h-[260px]"
+    className="w-[560px] h-[260px]"
     open={showModal}
     onClose={onClose}
   >
-    <div className="tw-flex tw-flex-col tw-h-full tw-my-7">
-      <div className="tw-text-2xl">How would you like to use your existing secret recovery phrase?</div>
+    <div className="flex flex-col h-full my-7">
+      <div className="text-2xl">How would you like to use your existing secret recovery phrase?</div>
 
-      <div className="tw-grow" />
+      <div className="grow" />
 
-      <div className="tw-flex tw-flex-col tw-gap-2 tw-align-middle">
+      <div className="flex flex-col gap-2 align-middle">
         <div>
           <Button variant="contained" color="primary" onClick={() => onSubmit(ReuseMnemonicAction.RegenerateKeys)}>
             Generate existing or new validator keys

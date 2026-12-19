@@ -13,20 +13,20 @@ interface OnlineWarningModalParams {
  */
 const OnlineWarningModal = ({ onClose, onHideWarning, open }: OnlineWarningModalParams) => (
   <WagyuModal
-    className="tw-w-[600px]"
+    className="w-[600px]"
     open={open}
   >
-    <div className="tw-py-8 tw-px-4">
-      <div className="tw-text-3xl tw-text-center tw-mb-8">Internet Connection Detected</div>
-      <div className="tw-text-left tw-min-h-[250px]">
-        <Typography className="tw-mb-2" variant="body1">
+    <div className="py-8 px-4">
+      <div className="text-3xl text-center mb-8">Internet Connection Detected</div>
+      <div className="text-left min-h-[250px]">
+        <Typography className="mb-2" variant="body1">
           Being connected to the internet while using this tool drastically increases the risk of exposing your Secret Recovery Phrase.
         </Typography>
         <Typography variant="body1">
           You can avoid this risk by having a live OS such as Tails installed on a USB drive and run on a computer with network capabilities disabled.
         </Typography>
 
-        <Typography className="tw-mt-6 tw-mb-2" variant="body1">
+        <Typography className="mt-6 mb-2" variant="body1">
           You can visit https://tails.net/install/ for instructions on how to download, install, and run Tails on a USB device.
         </Typography>
         <Typography variant="body1">
@@ -35,7 +35,7 @@ const OnlineWarningModal = ({ onClose, onHideWarning, open }: OnlineWarningModal
       </div>
       <div>
         <Button
-          className="tw-mr-2"
+          className="mr-2"
           color="secondary"
           onClick={() => onHideWarning()}
           variant="contained"

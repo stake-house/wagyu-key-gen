@@ -92,7 +92,7 @@ const VerifyMnemonic = ({
           <Grid size={2} key={"verify-mnemonic-grid-key-" + index}>
             <TextField
               autoFocus={index === 0}
-              className="tw-mr-2"
+              className="mr-2"
               id={"verify-mnemonic-textfield-id-" + index}
               key={"verify-mnemonic-textfield-key-" + index}
               label={"Word " + (index+1)}

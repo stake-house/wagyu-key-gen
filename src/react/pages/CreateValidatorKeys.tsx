@@ -109,7 +109,7 @@ const CreateValidatorKeys = () => {
       { creatingKeys ? (
         <Loader message="The duration of this process depends on how many keys you are generating and the performance of your computer.  Generating one key takes about 30 seconds.  Generating 100 keys may take about 10 minutes." />
       ) : (
-        <div className="tw-flex tw-flex-col tw-items-center tw-gap-4">
+        <div className="flex flex-col items-center gap-4">
           <Typography>Choose a folder where we should save your keys.</Typography>
 
           <FolderSelector onFolderSelect={onFolderSelect} />

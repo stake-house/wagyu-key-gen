@@ -185,11 +185,11 @@ const ConfigureWithdrawalAddress = () => {
       { validatingCredentials ? (
         <Loader message="Validating BLS credentials..." />
       ) : (
-      <div className="tw-flex tw-flex-col tw-gap-4 tw-mx-16">
-        <div className="tw-flex tw-flex-row tw-gap-4">
+      <div className="flex flex-col gap-4 mx-16">
+        <div className="flex flex-row gap-4">
           <Tooltip title={tooltips.BTEC_START_INDEX}>
             <TextField
-              className="tw-w-[200px]"
+              className="w-[200px]"
               id="index"
               label="Start index"
               variant="outlined"
@@ -205,7 +205,7 @@ const ConfigureWithdrawalAddress = () => {
 
           <Tooltip title={tooltips.BTEC_INDICES}>
             <TextField
-              className="tw-flex-grow"
+              className="grow"
               id="indices"
               label="Indices or validator indexes (comma separated)"
               variant="outlined"
@@ -221,7 +221,7 @@ const ConfigureWithdrawalAddress = () => {
 
         <Tooltip title={tooltips.BLS_CREDENTIALS}>
           <TextField
-            className="tw-mx-20"
+            className="mx-20"
             multiline
             minRows="3"
             id="bls-credentials"
@@ -235,10 +235,10 @@ const ConfigureWithdrawalAddress = () => {
           />
         </Tooltip>
 
-        <div className="tw-text-center">
+        <div className="text-center">
           <Tooltip title={tooltips.BTEC_WITHDRAW_ADDRESS}>
             <TextField
-              className="tw-w-[440px]"
+              className="w-[440px]"
               id="eth1-withdraw-address"
               label="Ethereum Withdrawal Address"
               variant="outlined"
@@ -249,7 +249,7 @@ const ConfigureWithdrawalAddress = () => {
               required
             />
           </Tooltip>
-          <Typography className="tw-mt-2" variant="body1">
+          <Typography className="mt-2" variant="body1">
             Please ensure that you have control over this address.
           </Typography>
         </div>

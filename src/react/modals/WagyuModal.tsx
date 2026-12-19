@@ -10,7 +10,7 @@ interface WagyuModalParams {
  */
 const WagyuModal = ({ children, className, onClose, open}: WagyuModalParams & ModalProps) => (
   <Modal onClose={onClose} open={open}>
-    <div className={`tw-flex tw-flex-col tw-bg-backgroundLight tw-rounded-3xl tw-text-center tw-m-auto tw-mt-[150px] ${className || ""}`}>
+    <div className={`flex flex-col bg-backgroundLight rounded-3xl text-center m-auto mt-[150px] ${className || ""}`}>
       {children}
     </div>
   </Modal>

@@ -42,9 +42,9 @@ export const OnlineDetector = () => {
   return (
     <>
       {showWarning && (
-        <Button className="tw-w-[210px] tw-h-[50px] tw-fixed tw-top-6 tw-left-2 tw-cursor-pointer tw-text-orange" onClick={() => setOpen(true)}>
-          <div className="tw-absolute tw-w-0 tw-h-0 tw-left-6 tw-bg-[rgba(250, 30, 14, 0)] tw-animate-OnlinePulse tw-rounded-full" />
-          <PermScanWifiIcon className="tw-mr-1 tw-z-10"/>
+        <Button className="w-[210px] h-[50px] fixed top-6 left-2 cursor-pointer text-orange" onClick={() => setOpen(true)}>
+          <div className="absolute w-0 h-0 left-6 bg-[rgba(250, 30, 14, 0)] animate-OnlinePulse rounded-full" />
+          <PermScanWifiIcon className="mr-1 z-10"/>
           <Typography variant="body1">Internet Detected</Typography>
         </Button>
       )}

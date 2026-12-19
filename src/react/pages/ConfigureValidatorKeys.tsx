@@ -252,11 +252,11 @@ const ConfigureValidatorKeys = () => {
       title="Create Keys"
     >
       { verifyPassword ? (
-        <div className="tw-flex tw-flex-col tw-gap-4 tw-items-center">
+        <div className="flex flex-col gap-4 items-center">
           <div>Just to be sure...</div>
 
           <TextField
-            className="tw-mt-8 tw-w-[300px]"
+            className="mt-8 w-[300px]"
             id="password"
             label="Retype Password"
             type="password"
@@ -269,15 +269,15 @@ const ConfigureValidatorKeys = () => {
           />
         </div>
       ): (
-        <div className="tw-flex tw-flex-col tw-gap-4 tw-items-center tw-px-20">
-          <div className="tw-mb-4">Nice! Your Secret Recovery Phrase is verified. Now let's collect some info about the keys to create:</div>
+        <div className="flex flex-col gap-4 items-center px-20">
+          <div className="mb-4">Nice! Your Secret Recovery Phrase is verified. Now let's collect some info about the keys to create:</div>
 
-          <div className="tw-w-full tw-flex tw-flex-row tw-gap-4">
-            <div className="tw-flex tw-flex-col">
+          <div className="w-full flex flex-row gap-4">
+            <div className="flex flex-col">
               <Tooltip title={tooltips.ETH1_WITHDRAW_ADDRESS}>
                 <TextField
                   autoFocus
-                  className="tw-w-[580px]"
+                  className="w-[580px]"
                   id="eth1-withdraw-address"
                   label="Ethereum Withdrawal Address (Optional)"
                   variant="outlined"
@@ -303,7 +303,7 @@ const ConfigureValidatorKeys = () => {
           </div>
           <Tooltip title={formatAmountTooltip(network)}>
             <TextField
-              className="tw-flex-1"
+              className="flex-1"
               disabled={!inputCompounding}
               id="amount"
               label="Deposit Amount"
@@ -317,10 +317,10 @@ const ConfigureValidatorKeys = () => {
           </Tooltip>
         </div>
 
-          <div className="tw-w-full tw-flex tw-flex-row tw-gap-4">
+          <div className="w-full flex flex-row gap-4">
             <Tooltip title={tooltips.NUMBER_OF_KEYS}>
               <TextField
-                className="tw-flex-1"
+                className="flex-1"
                 id="number-of-keys"
                 label="Number of New Keys"
                 variant="outlined"
@@ -336,7 +336,7 @@ const ConfigureValidatorKeys = () => {
             {usingExistingFlow && (
               <Tooltip title={tooltips.STARTING_INDEX}>
                 <TextField
-                  className="tw-flex-1"
+                  className="flex-1"
                   id="index"
                   label="Amount of Existing Keys (starting index)"
                   variant="outlined"
@@ -352,7 +352,7 @@ const ConfigureValidatorKeys = () => {
 
             <Tooltip title={tooltips.PASSWORD}>
               <TextField
-                className="tw-flex-1"
+                className="flex-1"
                 id="password"
                 label="Password"
                 type="password"
@@ -365,7 +365,7 @@ const ConfigureValidatorKeys = () => {
             </Tooltip>
           </div>
 
-          <Typography className="tw-text-center tw-mx-4" variant="body1">
+          <Typography className="text-center mx-4" variant="body1">
             Please ensure that you have control over this address. If you do not add a withdrawal address now, you will be able to add one later with your 24 words secret recovery phrase.
           </Typography>
         </div>

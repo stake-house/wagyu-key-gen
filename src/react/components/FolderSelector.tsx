@@ -63,8 +63,8 @@ const FolderSelector = ({ onFolderSelect }: FolderSelectorParams) => {
   };
 
   return (
-    <div className="tw-flex tw-flex-col tw-gap-2">
-      <div className="tw-text-center">
+    <div className="flex flex-col gap-2">
+      <div className="text-center">
         <Button
           color="secondary"
           component="label"
