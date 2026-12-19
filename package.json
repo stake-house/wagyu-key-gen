@@ -7,6 +7,12 @@
   "author": "Colfax Selby <colfax.selby@gmail.com>",
   "license": "GPL-3.0",
   "devDependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@fontsource/roboto": "^5.3.1",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
+    "@noble/hashes": "^2.5.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
@@ -18,8 +24,12 @@
     "html-webpack-plugin": "^5.6.8",
     "postcss": "^8.5.35",
     "postcss-loader": "^8.2.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.8",
     "style-loader": "^4.0.0",
     "tailwindcss": "^4.3.5",
+    "tmp": "^0.2.7",
     "ts-loader": "^9.6.2",
     "typescript": "^6.0.3",
     "webpack": "^5.114.0",
@@ -27,31 +37,20 @@
   },
   "scripts": {
     "build": "webpack --config webpack.react.config.js --config webpack.electron.config.js",
-    "build:watch": "webpack --config webpack.react.config.js --config webpack.electron.config.js --watch",
+    "build:watch": "webpack --mode development --config webpack.react.config.js --config webpack.electron.config.js --watch",
     "buildcli": "src/scripts/bundle_proxy_linux.sh",
     "buildcliwin": "src/scripts/bundle_proxy_win.bat",
     "start": "electron ./build/electron/index.js",
     "pack": "electron-builder --dir",
     "dist": "electron-builder -p never"
   },
-  "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
-    "@fontsource/roboto": "^5.3.1",
-    "@mui/icons-material": "^9.6.0",
-    "@mui/material": "^9.6.0",
-    "@noble/hashes": "^2.5.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-router": "^7.18.8",
-    "tmp": "^0.2.7"
-  },
   "build": {
     "appId": "gg.wagyu.keygen",
     "productName": "Wagyu Key Gen",
     "files": [
       "build/**/*",
-      "package.json"
+      "package.json",
+      "!build/stakingdeposit_proxy/**"
     ],
     "extraFiles": [
       "build/bin/*",

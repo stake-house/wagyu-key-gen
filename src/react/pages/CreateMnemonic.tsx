@@ -1,4 +1,4 @@
-import { FileCopy } from "@mui/icons-material";
+import FileCopy from "@mui/icons-material/FileCopy";
 import { Button, Grid, IconButton, TextField, Tooltip, Typography } from "@mui/material";
 import { useContext, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router";

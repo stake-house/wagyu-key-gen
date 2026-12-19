@@ -15,7 +15,7 @@ const gitRevisionPlugin = new GitRevisionPlugin({
 // export the configuration as an object
 module.exports = {
   // development mode will set some useful defaults in webpack
-  mode: 'development',
+  mode: 'production',
   // the entry point is the top of the tree of modules.
   // webpack will bundle this file and everything it references.
   entry: './src/react/index.tsx',
@@ -59,5 +59,8 @@ module.exports = {
       LASTCOMMITDATETIME: JSON.stringify(gitRevisionPlugin.lastcommitdatetime()),
     })
   ],
-  target: 'electron-renderer'
+  target: 'web',
+  // Minification is off on purpose: the minified renderer bundle fails to render (blank window, no
+  // errors), and unminified output keeps the shipped code readable for audits.
+  optimization: { minimize: false },
 };

@@ -11,7 +11,9 @@ const gitRevisionPlugin = new GitRevisionPlugin({
 
 module.exports = [
   {
-    mode: 'development',
+    mode: 'production',
+    // Unminified to keep the shipped code readable for audits (see webpack.react.config.js).
+    optimization: { minimize: false },
     entry: './src/electron/index.ts',
     output: {
       filename: 'index.js',
@@ -43,7 +45,9 @@ module.exports = [
     }
   },
   {
-    mode: 'development',
+    mode: 'production',
+    // Unminified to keep the shipped code readable for audits (see webpack.react.config.js).
+    optimization: { minimize: false },
     entry: './src/electron/preload.ts',
     output: {
       filename: 'preload.js',
