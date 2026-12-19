@@ -189,14 +189,14 @@ const CreateMnemonic = () => {
       ) : (
         <div className="flex flex-col gap-4 px-24 mt-4">
           <Typography className="text-left" variant="body1">
-            In this step, we'll generate a Secret Recovery Phrase (traditionally referred to as a "mnemonic") and a set of validator keys for you. For more information, visit: https://kb.beaconcha.in/ethereum-2-keys
+            In this step, we'll generate a Secret Recovery Phrase (traditionally referred to as a "mnemonic") and a set of validator keys for you. For more information, visit: https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/keys/
           </Typography>
           <Typography className="text-left" variant="body1">
             It is{" "}
             <span className="font-bold">very</span>{" "}
             important to{" "}
             <span className="text-cyan">keep both your secret recovery phrase and your validator keys safe and secure</span>{" "}
-            as you will need them to retrieve your funds later. Anybody with access to these will also be able to steal your funds! For tips on storage, see: https://www.ledger.com/blog/how-to-protect-your-seed-phrase
+            as you will need them to retrieve your funds later. Anybody with access to these will also be able to steal your funds! For tips on storage, see: https://www.ledger.com/academy/hardwarewallet/best-ways-to-protect-your-recovery-phrase
           </Typography>
           <Typography className="text-left" variant="body1">
             We recommend running Wagyu Key Gen from an offline machine. One way to do this is to move the application to a USB stick, plug it in to an offline machine, and run it from there.
