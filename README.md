@@ -1,97 +1,72 @@
 # Wagyu Key Gen
-[![gitpoap badge](https://public-api.gitpoap.io/v1/repo/stake-house/wagyu-key-gen/badge)](https://www.gitpoap.io/gh/stake-house/wagyu-key-gen)
 
-Wagyu Key Gen is a GUI application providing functionality to the [ethstaker-deposit-cli](https://github.com/eth-educators/ethstaker-deposit-cli). It is a React app running in Electron.  See `src/electron/` for the simple electron app and `src/react/` for where the magic happens.
+Wagyu Key Gen is a GUI application providing functionality to the [ethstaker-deposit-cli](https://github.com/ethstaker/ethstaker-deposit-cli). It is a React app running in Electron.  See `src/electron/` for the simple electron app and `src/react/` for where the magic happens.
 
 ### Download wagyu at [https://wagyu.gg](https://wagyu.gg)
 
 ### Wagyu Audit by HashCloak [Wagyu Key Gen Audit Report](https://github.com/stake-house/wagyu-key-gen/files/7693548/Wagyu.Key.Gen.Audit.Report.pdf)
 
 ## Environment Configuration & Dependencies
-Prior to running Wagyu Key Gen a few dependencies need to be installed. 
+Prior to running Wagyu Key Gen a few dependencies need to be installed.
 
-### Ubuntu 20.04 and later
+| Tool | Version | Notes |
+|------|---------|-------|
+| Node.js | 22.12 or later (current LTS recommended) | Required by Electron. |
+| Yarn | Any | Install globally with `npm install -g yarn`. The repository pins the Yarn version it uses (`.yarn/releases`), so the global install only needs to find it. |
+| Python | **3.12** | Used to bundle the deposit CLI. Newer versions (3.13+) can fail to build some of the CLI's dependencies. CI builds with 3.12. |
+| PyInstaller | Latest | Installed inside a Python virtual environment (see below). |
+
+The Python steps below use a virtual environment (`.venv`, ignored by git) so the CLI is always bundled with Python 3.12, whatever your system's default Python is. Activate it (`source .venv/bin/activate`, or `.venv\Scripts\activate` on Windows) in any new terminal before running `yarn buildcli` / `yarn buildcliwin`.
+
+### Ubuntu 22.04 and later
 Execute all those commands in your terminal to setup your dev environment.
 
+Releases are built on Ubuntu 22.04: its older GLIBC makes the Linux build compatible with more distributions. More details [here](https://pyinstaller.org/en/stable/usage.html#making-gnu-linux-apps-forward-compatible).
+
 ```console
-sudo apt install -y curl
+sudo apt update
+sudo apt install -y curl software-properties-common
 curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
 
-sudo apt install -y build-essential nodejs git python3-distutils python3-dev
+# Ubuntu 22.04 only: Python 3.12 comes from the deadsnakes PPA (24.04 ships it already)
+sudo add-apt-repository -y ppa:deadsnakes/ppa
 
-PATH="$HOME/.local/bin:$PATH"
-
-curl -sSL https://bootstrap.pypa.io/get-pip.py -o get-pip.py
-python3 get-pip.py
-pip3 install pyinstaller
+sudo apt install -y build-essential nodejs git zlib1g-dev python3.12 python3.12-venv python3.12-dev
 
 sudo npm install -g yarn
 
 git clone https://github.com/stake-house/wagyu-key-gen
 cd wagyu-key-gen
 
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install pyinstaller
+
 yarn install
 yarn buildcli
 ```
 
-### Ubuntu 18.04
-Even if Ubuntu 18.04 is somewhat old, it is a great OS to build our releases on for the Linux target because it has an older GLIBC which makes it more compatible. More details [here](https://pyinstaller.readthedocs.io/en/stable/usage.html#making-gnu-linux-apps-forward-compatible).
-
-Execute all those commands in your terminal to build a distribution for release.
+### Windows 10 and later
+- Open a command prompt window (Press `⊞ Win`+`R`, type `cmd` and press `↵ Enter`) and install Node.js LTS, Python 3.12 and Git:
 ```console
-sudo apt update && sudo apt -y upgrade
-
-sudo add-apt-repository -y ppa:deadsnakes/ppa
-sudo apt install -y curl
-curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-
-sudo apt install -y python3.10-dev python3.10-distutils zlib1g-dev build-essential nodejs git
-
-PATH="$HOME/.local/bin:$PATH"
-
-curl -sSL https://bootstrap.pypa.io/get-pip.py -o get-pip.py
-alias python3=python3.10
-echo -e "\nalias python3=python3.10" >> ~/.bash_aliases
-python3 get-pip.py
-pip3 install pyinstaller
-
-sudo corepack enable
-
-git clone https://github.com/stake-house/wagyu-key-gen
-cd wagyu-key-gen
-
-yarn install
-yarn build
-yarn buildcli
-yarn dist
+winget install OpenJS.NodeJS.LTS Python.Python.3.12 Git.Git
 ```
-
-### Windows 10
-- Download and install Node.js and npm from https://nodejs.org/en/download/ (Use LTS version and 64-bit .msi Installer).
-  - At the screen named *Tools for Native Modules*, make sure to check the option named *Automatically install the necessary tools.*. It will install chocolatey, Python 3 and VS build tools. Follow the instructions until the end.
-- Open a command prompt window as admin (Press `⊞ Win`+`R`, type `cmd`, hold `Ctrl` + `Shift` and press `↵ Enter`)
-  -  Execute this command to install git. Follow the instructions on screen.
+- Close and reopen the command prompt so the new tools are on your `PATH`, then install yarn, clone the repository and install the required packages:
 ```console
-choco install git.install
-```
-- Open a normal command prompt window (Press `⊞ Win`+`R`, type `cmd` and press `↵ Enter`).
-  - Execute those commands to upgrade pip, install pyinstaller, Cython, install yarn, clone the repository and install the required packages.
-```console
-python -m pip install --upgrade --user pip
-python -m pip install --user pyinstaller
-python -m pip install --user Cython
-set PATH=%APPDATA%\python\Python310\Scripts;%PATH%
-
 npm install -g yarn
 
 git clone https://github.com/stake-house/wagyu-key-gen
 cd wagyu-key-gen
 
+py -3.12 -m venv .venv
+.venv\Scripts\activate
+pip install pyinstaller
+
 yarn install
 yarn buildcliwin
 ```
 
-### macOS 10.15.1 and later
+### macOS 11 and later
 Execute all those commands in your terminal to setup your dev environment.  You may be prompted to install "command line developer tools" at some point and please do it.
 
 ```console
@@ -99,23 +74,15 @@ Execute all those commands in your terminal to setup your dev environment.  You 
 echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/$USER/.zprofile
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
-git --version
-
-// If git is not found, run the following
-brew install git
-
-python3 --version
-pip3 --version
-
-// If either python3 or pip3 are not found, run the following
-brew install python3
-
-brew install node
-pip3 install pyinstaller
+brew install git node python@3.12
 npm install -g yarn
 
 git clone https://github.com/stake-house/wagyu-key-gen
 cd wagyu-key-gen
+
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install pyinstaller
 
 yarn install
 yarn buildcli
@@ -129,6 +96,10 @@ Run the following commands in the repository directory:
    - _In order to get them to show in the app press `ctrl+r` or `cmd+r` once the app is started._
  - `yarn start`
 
+The first `yarn start` downloads the Electron binary, so it takes a little longer.
+
+`yarn buildcli` (or `yarn buildcliwin`) only needs to be run again when the deposit CLI or its Python dependencies change. Without it, the app opens but cannot generate a Secret Recovery Phrase or keys.
+
 ## To run diagnostics
 To open dev tools when in Wagyu Key Gen use `Ctrl` + `Shift` + `I`
 
@@ -140,12 +111,14 @@ We use [electron-builder](https://www.electron.build/) to create executable bund
 
 Your assets will be in the `dist/` folder.
 
+To create an unpacked app instead of an installer (quicker, useful for testing), use `yarn run pack`. Note that plain `yarn pack` runs Yarn's built-in command, which creates a `package.tgz` instead.
+
 ## Design
 Current designs: https://www.figma.com/file/jcF78fVjndvM2hOPvifl0N/Wagyu-Key?node-id=1%3A4
 
 ## Funding
 
-If you would like to help us with funding this project, you can donate with our [Gitcoin grant](https://gitcoin.co/grants/2112/stakehouse-wagyu-tooling-suite-easy-to-use-tools-) or you can send your funds directly to `wagyutools.eth`.
+If you would like to help us with funding this project, you can send your funds directly to `wagyutools.eth`.
 
 ## Support
 Reach out to the EthStaker community:
