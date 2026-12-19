@@ -36,12 +36,9 @@ module.exports = {
         test: /\.tsx?$/,
         loader: 'ts-loader',
       }, {
-        test: /node_modules\/JSONStream\/index\.js$/,
-        loader: 'shebang-loader'
-      }, {
         test: /\.(woff|woff2|eot|ttf|svg)$/,
-        loader: 'file-loader',
-        options: { name: '[name].[ext]', outputPath: 'fonts/', }
+        type: 'asset/resource',
+        generator: { filename: 'fonts/[name][ext]' },
       }
     ],
   },

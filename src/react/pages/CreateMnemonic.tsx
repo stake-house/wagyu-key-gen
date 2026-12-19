@@ -1,7 +1,7 @@
 import { FileCopy } from "@mui/icons-material";
 import { Button, Grid, IconButton, TextField, Tooltip, Typography } from "@mui/material";
 import { useContext, useEffect, useMemo, useState } from "react";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 import Loader from "../components/Loader";
 import VerifyMnemonic from "../components/VerifyMnemonic";
@@ -17,7 +17,7 @@ import { StepKey } from "../types";
  */
 const CreateMnemonic = () => {
   const {mnemonic, setMnemonic} = useContext(KeyCreationContext);
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const [confirmMnemonic, setConfirmMnemonic] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -64,7 +64,7 @@ const CreateMnemonic = () => {
     } else if (mnemonic) {
       setMnemonic("");
     } else {
-      history.replace("/")
+      navigate("/", { replace: true })
     }
   };
 
@@ -87,11 +87,11 @@ const CreateMnemonic = () => {
    */
   const createMnemonicDisplay = () => {
     return(
-      <Grid container item xs={10} spacing={2}>
+      <Grid container spacing={2} sx={{ maxWidth: "83.333%" }}>
         {
           mnemonic.split(' ').map((word, i) => {
             return (
-              <Grid item xs={2} key={"mnemonic-grid-key-" + i}>
+              <Grid size={2} key={"mnemonic-grid-key-" + i}>
                 <TextField
                   disabled
                   id={"mnemonic-textfield-id-" + i}
@@ -133,7 +133,7 @@ const CreateMnemonic = () => {
 
     if (cleanedMnemonic.localeCompare(cleanedMnemonicToVerify) === 0) {
       setMnemonicValidationError(false);
-      history.push(paths.CONFIGURE_CREATE);
+      navigate(paths.CONFIGURE_CREATE);
     } else {
       setMnemonicValidationError(true);
     }

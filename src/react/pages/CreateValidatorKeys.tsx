@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import { useHistory } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router";
 import { Button, Typography } from "@mui/material";
 
 import FolderSelector from "../components/FolderSelector";
@@ -31,8 +31,9 @@ const CreateValidatorKeys = () => {
     compounding,
   } = useContext(KeyCreationContext);
   const { network } = useContext(GlobalContext);
-  const history = useHistory();
-  const usingExistingFlow = history.location.pathname === paths.CREATE_KEYS_EXISTING;
+  const navigate = useNavigate();
+  const location = useLocation();
+  const usingExistingFlow = location.pathname === paths.CREATE_KEYS_EXISTING;
 
   const [creatingKeys, setCreatingKeys] = useState(false);
   const [generationError, setGenerationError] = useState("");
@@ -40,7 +41,7 @@ const CreateValidatorKeys = () => {
 
   useEffect(() => {
     if (!mnemonic) {
-      history.replace(usingExistingFlow ? paths.EXISTING_IMPORT : paths.CREATE_MNEMONIC);
+      navigate(usingExistingFlow ? paths.EXISTING_IMPORT : paths.CREATE_MNEMONIC, { replace: true });
     }
   }, []);
 
@@ -76,7 +77,7 @@ const CreateValidatorKeys = () => {
       selectedFolder,
     ).then(() => {
       setFolderLocation(selectedFolder);
-      history.replace(usingExistingFlow ? paths.FINISH_EXISTING : paths.FINISH_CREATE);
+      navigate(usingExistingFlow ? paths.FINISH_EXISTING : paths.FINISH_CREATE, { replace: true });
     }).catch((error) => {
       const errorMsg = ('stderr' in error) ? error.stderr : error.message;
       setGenerationError(errorMsg);
@@ -86,7 +87,7 @@ const CreateValidatorKeys = () => {
 
   const onBackClick = () => {
     setFolderLocation("");
-    history.goBack();
+    navigate(-1);
   };
 
   const onNextClick = () => {

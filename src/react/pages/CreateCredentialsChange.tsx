@@ -1,6 +1,6 @@
 import { Button, Typography } from "@mui/material";
 import { useContext, useEffect, useState } from "react";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 import { BTECContext } from "../BTECContext";
 import FolderSelector from "../components/FolderSelector";
@@ -24,7 +24,7 @@ const CreateCredentialsChange = () => {
     mnemonic,
     withdrawalAddress,
   } = useContext(BTECContext);
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const [creatingCredentialsChange, setCreatingCredentialsChange] = useState(false);
   const [generationError, setGenerationError] = useState("");
@@ -32,7 +32,7 @@ const CreateCredentialsChange = () => {
 
   useEffect(() => {
     if (!mnemonic) {
-      history.replace(paths.BTEC_IMPORT);
+      navigate(paths.BTEC_IMPORT, { replace: true });
     }
   }, []);
 
@@ -62,7 +62,7 @@ const CreateCredentialsChange = () => {
       appendedWithdrawalAddress,
     ).then(() => {
       setFolderLocation(selectedFolder);
-      history.push(paths.FINISH_CREDENTIALS);
+      navigate(paths.FINISH_CREDENTIALS);
     }).catch((error) => {
       const errorMsg = ('stderr' in error) ? error.stderr : error.message;
       setGenerationError(errorMsg);
@@ -72,7 +72,7 @@ const CreateCredentialsChange = () => {
 
   const onBackClick = () => {
     setSelectedFolder("");
-    history.goBack();
+    navigate(-1);
   };
 
   const onNextClick = () => {

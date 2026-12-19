@@ -1,6 +1,6 @@
 import { Button, Tooltip, Typography } from "@mui/material";
 import { useContext, useEffect, useMemo, useState } from "react";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 import { paths, tooltips } from "../constants";
 import { GlobalContext } from "../GlobalContext";
@@ -22,7 +22,7 @@ const Home = () => {
   const [createMnemonicSelected, setCreateMnemonicSelected] = useState(false);
   const [useExistingMnemonicSelected, setUseExistingMnemonicSelected] = useState(false);
 
-  let history = useHistory();
+  const navigate = useNavigate();
 
   const tabIndex = useMemo(() => showNetworkModal ? -1 : 1, [showNetworkModal]);
 
@@ -46,7 +46,7 @@ const Home = () => {
     if (!wasNetworkModalOpened) {
       handleOpenNetworkModal();
     } else {
-      history.push(paths.CREATE_MNEMONIC)
+      navigate(paths.CREATE_MNEMONIC)
     }
   };
 
@@ -68,10 +68,10 @@ const Home = () => {
     setShowReuseMnemonicModal(false);
     if (action === ReuseMnemonicAction.RegenerateKeys) {
 
-      history.push(paths.EXISTING_IMPORT);
+      navigate(paths.EXISTING_IMPORT);
     } else if (action === ReuseMnemonicAction.GenerateBLSToExecutionChange) {
 
-      history.push(paths.BTEC_IMPORT);
+      navigate(paths.BTEC_IMPORT);
     }
   };
 

@@ -86,10 +86,10 @@ const VerifyMnemonic = ({
   };
 
   return (
-    <Grid container item xs={10} spacing={2}>
+    <Grid container spacing={2} sx={{ maxWidth: "83.333%" }}>
       { network === Network.MAINNET || network === Network.GNOSIS ? (
         mnemonicToVerifyArray.map((value, index) => (
-          <Grid item xs={2} key={"verify-mnemonic-grid-key-" + index}>
+          <Grid size={2} key={"verify-mnemonic-grid-key-" + index}>
             <TextField
               autoFocus={index === 0}
               className="tw-mr-2"
@@ -106,7 +106,7 @@ const VerifyMnemonic = ({
             />
           </Grid>
       ))) : (
-        <Grid item xs={12}>
+        <Grid size={12}>
           <TextField
             id="verify-mnemonic"
             label="Confirm your Secret Recovery Phrase"

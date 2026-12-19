@@ -7,7 +7,7 @@ import {
   Typography,
 } from "@mui/material";
 import { useContext, useEffect, useState } from "react";
-import { useHistory } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router";
 
 import WizardWrapper from "../components/WizardWrapper";
 import {
@@ -49,8 +49,9 @@ const ConfigureValidatorKeys = () => {
     setCompounding,
   } = useContext(KeyCreationContext);
   const { network } = useContext(GlobalContext);
-  const history = useHistory();
-  const usingExistingFlow = history.location.pathname === paths.CONFIGURE_EXISTING;
+  const navigate = useNavigate();
+  const location = useLocation();
+  const usingExistingFlow = location.pathname === paths.CONFIGURE_EXISTING;
 
   // Get dynamic min/max values based on current network
   const { min: minAmount, max: maxAmount } = getDepositAmountLimits(network);
@@ -78,7 +79,7 @@ const ConfigureValidatorKeys = () => {
 
   useEffect(() => {
     if (!mnemonic) {
-      history.replace(usingExistingFlow ? paths.EXISTING_IMPORT : paths.CREATE_MNEMONIC);
+      navigate(usingExistingFlow ? paths.EXISTING_IMPORT : paths.CREATE_MNEMONIC, { replace: true });
     }
   }, []);
 
@@ -198,7 +199,7 @@ const ConfigureValidatorKeys = () => {
       setWithdrawalAddress(inputWithdrawalAddress);
       setCompounding(inputCompounding)
 
-      history.push(usingExistingFlow ? paths.CREATE_KEYS_EXISTING : paths.CREATE_KEYS_CREATE);
+      navigate(usingExistingFlow ? paths.CREATE_KEYS_EXISTING : paths.CREATE_KEYS_CREATE);
     } else {
       setPasswordVerifyError(true);
     }
@@ -227,7 +228,7 @@ const ConfigureValidatorKeys = () => {
       setInputWithdrawalAddress("");
       setInputPassword("");
       setInputCompounding(false);
-      history.goBack();
+      navigate(-1);
     }
   };
 
@@ -326,7 +327,7 @@ const ConfigureValidatorKeys = () => {
                 type="number"
                 value={inputNumberOfKeys}
                 onChange={updateNumberOfKeys}
-                InputProps={{ inputProps: { min: 1, max: 1000 } }}
+                slotProps={{ htmlInput: { min: 1, max: 1000 } }}
                 error={inputNumberOfKeysError}
                 helperText={ inputNumberOfKeysError ? errors.NUMBER_OF_KEYS : ""}
               />
@@ -342,7 +343,7 @@ const ConfigureValidatorKeys = () => {
                   type="number"
                   value={inputIndex}
                   onChange={updateIndex}
-                  InputProps={{ inputProps: { min: 1, max: 1000 } }}
+                  slotProps={{ htmlInput: { min: 1, max: 1000 } }}
                   error={inputIndexError}
                   helperText={inputIndexError ? errors.STARTING_INDEX : ""}
                 />

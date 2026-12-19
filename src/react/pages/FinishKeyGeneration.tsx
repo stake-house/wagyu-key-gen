@@ -1,6 +1,6 @@
 import { Button, Link, Typography } from "@mui/material";
 import { useContext, useEffect } from "react";
-import { useHistory } from "react-router-dom";
+import { useBlocker, useLocation, useNavigate } from "react-router";
 
 import WizardWrapper from "../components/WizardWrapper";
 import { CreateMnemonicFlow, ExistingMnemonicFlow, paths } from "../constants";
@@ -12,21 +12,25 @@ import { KeyCreationContext } from "../KeyCreationContext";
  */
 const FinishKeyGeneration = () => {
   const { folderLocation } = useContext(KeyCreationContext);
-  const history = useHistory();
-  const usingExistingFlow = history.location.pathname === paths.FINISH_EXISTING;
+  const navigate = useNavigate();
+  const location = useLocation();
+  const usingExistingFlow = location.pathname === paths.FINISH_EXISTING;
+
+  // On browser back, go back to main page and refresh to clear navigation history
+  const blocker = useBlocker(!!folderLocation);
 
   useEffect(() => {
     if (!folderLocation) {
-      history.replace("/");
+      navigate("/", { replace: true });
     }
-
-    // On browser back, go back to main page and refresh to clear navigation history
-    const unblock = history.block(() => {
-      unblock();
-      history.push("/");
-      window.location.reload();
-    });
   }, []);
+
+  useEffect(() => {
+    if (blocker.state === "blocked") {
+      window.location.hash = "#/";
+      window.location.reload();
+    }
+  }, [blocker.state]);
 
   /**
    * Will open a directory explorer where the validator keys were saved
@@ -57,7 +61,7 @@ const FinishKeyGeneration = () => {
         <Typography variant="body1">
           Your keys have been created here:{" "}
           <Link
-            display="inline"
+            sx={{ display: "inline" }}
             component="button"
             onClick={openKeyLocation}
           >

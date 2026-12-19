@@ -1,6 +1,6 @@
 import { CssBaseline, ThemeProvider, StyledEngineProvider } from "@mui/material";
 import { FC, ReactElement } from "react";
-import { HashRouter, Route, Switch } from "react-router-dom";
+import { Outlet, RouterProvider, createHashRouter } from "react-router";
 
 import BTECContextWrapper from "./BTECContext";
 import { OnlineDetector } from "./components/OnlineDetector";
@@ -20,6 +20,19 @@ import MnemonicImport from "./pages/MnemonicImport";
 import theme from "./theme";
 
 /**
+ * Shared layout for every page: global context, online detection and the version footer.
+ */
+const Layout: FC = (): ReactElement => (
+  <GlobalContextWrapper>
+    <main className="tw-flex tw-flex-col tw-h-[100vh]">
+      <OnlineDetector />
+      <Outlet />
+      <VersionFooter />
+    </main>
+  </GlobalContextWrapper>
+);
+
+/**
  * Routing for the application. Broken into four sections:
  * - Primary home page
  * - Routes for creating a mnemonic and validator keys
@@ -30,57 +43,54 @@ import theme from "./theme";
  * the inputs of the user to be accessible across each page. This prevents
  * prop drilling
  */
+const router = createHashRouter([
+  {
+    element: <Layout />,
+    children: [
+      { path: "/", element: <Home /> },
+
+      // Create Mnemonic & Keys Flow
+      {
+        element: <KeyCreationContextWrapper><Outlet /></KeyCreationContextWrapper>,
+        children: [
+          { path: paths.CREATE_MNEMONIC, element: <CreateMnemonic /> },
+          { path: paths.CONFIGURE_CREATE, element: <ConfigureValidatorKeys /> },
+          { path: paths.CREATE_KEYS_CREATE, element: <CreateValidatorKeys /> },
+          { path: paths.FINISH_CREATE, element: <FinishKeyGeneration /> },
+        ],
+      },
+
+      // Import Mnemonic & Generate Keys Flow
+      {
+        element: <KeyCreationContextWrapper><Outlet /></KeyCreationContextWrapper>,
+        children: [
+          { path: paths.EXISTING_IMPORT, element: <MnemonicImport /> },
+          { path: paths.CONFIGURE_EXISTING, element: <ConfigureValidatorKeys /> },
+          { path: paths.CREATE_KEYS_EXISTING, element: <CreateValidatorKeys /> },
+          { path: paths.FINISH_EXISTING, element: <FinishKeyGeneration /> },
+        ],
+      },
+
+      // Update Withdrawal Credentials Flow
+      {
+        element: <BTECContextWrapper><Outlet /></BTECContextWrapper>,
+        children: [
+          { path: paths.BTEC_IMPORT, element: <MnemonicImport /> },
+          { path: paths.CONFIGURE_BTEC, element: <ConfigureWithdrawalAddress /> },
+          { path: paths.CREATE_CREDENTIALS, element: <CreateCredentialsChange /> },
+          { path: paths.FINISH_CREDENTIALS, element: <FinishCredentialsGeneration /> },
+        ],
+      },
+    ],
+  },
+]);
+
 const App: FC = (): ReactElement => {
   return (
     <StyledEngineProvider injectFirst>
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        <HashRouter>
-          <GlobalContextWrapper>
-            <main className="tw-flex tw-flex-col tw-h-[100vh]">
-              <OnlineDetector />
-              <Switch>
-                <Route exact path="/" render={() => <Home />} />
-
-                <Route>
-
-                  {/* Create Mnemonic & Keys Flow */}
-                  <KeyCreationContextWrapper>
-                    <Switch>
-                      <Route path={paths.CREATE_MNEMONIC} children={() => <CreateMnemonic />} />
-                      <Route path={paths.CONFIGURE_CREATE} children={() => <ConfigureValidatorKeys />} />
-                      <Route path={paths.CREATE_KEYS_CREATE} children={() => <CreateValidatorKeys />} />
-                      <Route path={paths.FINISH_CREATE} children={() => <FinishKeyGeneration />} />
-                    </Switch>
-                  </KeyCreationContextWrapper>
-
-
-                  {/* Import Mnemonic & Generate Keys Flow */}
-                  <KeyCreationContextWrapper>
-                    <Switch>
-                      <Route path={paths.EXISTING_IMPORT} render={() => <MnemonicImport />} />
-                      <Route path={paths.CONFIGURE_EXISTING} render={() => <ConfigureValidatorKeys />} />
-                      <Route path={paths.CREATE_KEYS_EXISTING} render={() => <CreateValidatorKeys />} />
-                      <Route path={paths.FINISH_EXISTING} render={() => <FinishKeyGeneration />} />
-                    </Switch>
-                  </KeyCreationContextWrapper>
-
-
-                  {/* Update Withdrawal Credentials Flow */}
-                  <BTECContextWrapper>
-                    <Switch>
-                      <Route path={paths.BTEC_IMPORT} render={() => <MnemonicImport />} />
-                      <Route path={paths.CONFIGURE_BTEC} render={() => <ConfigureWithdrawalAddress />} />
-                      <Route path={paths.CREATE_CREDENTIALS} render={() => <CreateCredentialsChange />} />
-                      <Route path={paths.FINISH_CREDENTIALS} render={() => <FinishCredentialsGeneration />} />
-                    </Switch>
-                  </BTECContextWrapper>
-                </Route>
-              </Switch>
-              <VersionFooter />
-            </main>
-          </GlobalContextWrapper>
-        </HashRouter>
+        <RouterProvider router={router} />
       </ThemeProvider>
     </StyledEngineProvider>
   );

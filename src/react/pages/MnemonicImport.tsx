@@ -1,6 +1,6 @@
 import { Button, TextField } from "@mui/material";
 import { useContext, useState } from "react";
-import { useHistory } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router";
 
 import { BTECContext } from "../BTECContext";
 import Loader from "../components/Loader";
@@ -23,8 +23,9 @@ import { KeyCreationContext } from "../KeyCreationContext";
 const MnemonicImport = () => {
   const {mnemonic: btecMnemonic, setMnemonic: setBTECMnemonic} = useContext(BTECContext);
   const {mnemonic, setMnemonic} = useContext(KeyCreationContext);
-  const history = useHistory();
-  const usingBTEC = history.location.pathname === paths.BTEC_IMPORT;
+  const navigate = useNavigate();
+  const location = useLocation();
+  const usingBTEC = location.pathname === paths.BTEC_IMPORT;
 
   const [error, setError] = useState("");
   const [inputMnemonic, setInputMnemonic] = useState(usingBTEC ? btecMnemonic : mnemonic);
@@ -52,7 +53,7 @@ const MnemonicImport = () => {
           setMnemonic(cleanedMnemonic);
         }
         setValidatingMnemonic(false);
-        history.push(usingBTEC ? paths.CONFIGURE_BTEC : paths.CONFIGURE_EXISTING);
+        navigate(usingBTEC ? paths.CONFIGURE_BTEC : paths.CONFIGURE_EXISTING);
       }).catch((error) => {
         const errorMsg = ('stderr' in error) ? error.stderr : error.message;
 
@@ -74,7 +75,7 @@ const MnemonicImport = () => {
   }
 
   const onBackClick = () => {
-    history.replace("/");
+    navigate("/", { replace: true });
   };
 
   const onNextClick = () => {
