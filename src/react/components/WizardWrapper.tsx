@@ -32,27 +32,27 @@ const WizardWrapper = ({
   const { network } = useContext(GlobalContext);
 
   return (
-    <div className="tw-flex tw-flex-col tw-w-full tw-h-full">
-      <div className="tw-mt-2 tw-mb-8 tw-text-right">
-        <Typography variant="caption" className="tw-text-gray tw-mr-6">
+    <div className="flex flex-col w-full h-full">
+      <div className="mt-2 mb-8 text-right">
+        <Typography variant="caption" className="text-gray mr-6">
           Network: {network}
         </Typography>
       </div>
 
-      <div className="tw-px-28 tw-mb-8">
-        <Typography className="tw-text-center" variant="h1">
+      <div className="px-28 mb-8">
+        <Typography className="text-center" variant="h1">
           {title}
         </Typography>
       </div>
 
       {children}
 
-      <div className="tw-grow" />
+      <div className="grow" />
 
       <Stepper
         activeStep={activeTimelineIndex}
         alternativeLabel
-        className="tw-bg-transparent tw-mb-14"
+        className="bg-transparent mb-14"
       >
         {timelineItems.map((step: StepKey, index: number) => (
           <Step key={index}>
@@ -61,9 +61,9 @@ const WizardWrapper = ({
         ))}
       </Stepper>
 
-      <div className="tw-flex tw-flex-row tw-justify-around tw-mb-20 tw-h-[37px]">
+      <div className="flex flex-row justify-around mb-20 h-[37px]">
         {actionBarItems.map((item: ReactNode, index: number) => (
-          <div className="tw-text-center tw-min-w-[150px]" key={index}>
+          <div className="text-center min-w-[150px]" key={index}>
             {item}
           </div>
         ))}

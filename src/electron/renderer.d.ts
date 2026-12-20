@@ -24,7 +24,7 @@ import {
 } from "child_process"
 
 export interface IElectronAPI {
-  clipboardWriteText: (ext: string, type?: "selection" | "clipboard" | undefined) => void,
+  clipboardWriteText: (text: string) => void,
   invokeShowOpenDialog: (options: OpenDialogOptions) => Promise<OpenDialogReturnValue>
   ipcRendererSendClose: () => void,
   shellShowItemInFolder: (fullPath: string) => void,
@@ -46,7 +46,7 @@ export interface IBashUtilsAPI {
 }
 
 export interface IWeb3UtilsAPI {
-  isAddress: (address: string, chainId?: number | undefined) => Promise<boolean>
+  isAddress: (address: string) => Promise<boolean>
 }
 
 declare global {

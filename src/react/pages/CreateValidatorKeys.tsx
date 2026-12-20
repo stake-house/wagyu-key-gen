@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import { useHistory } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router";
 import { Button, Typography } from "@mui/material";
 
 import FolderSelector from "../components/FolderSelector";
@@ -31,8 +31,9 @@ const CreateValidatorKeys = () => {
     compounding,
   } = useContext(KeyCreationContext);
   const { network } = useContext(GlobalContext);
-  const history = useHistory();
-  const usingExistingFlow = history.location.pathname === paths.CREATE_KEYS_EXISTING;
+  const navigate = useNavigate();
+  const location = useLocation();
+  const usingExistingFlow = location.pathname === paths.CREATE_KEYS_EXISTING;
 
   const [creatingKeys, setCreatingKeys] = useState(false);
   const [generationError, setGenerationError] = useState("");
@@ -40,7 +41,7 @@ const CreateValidatorKeys = () => {
 
   useEffect(() => {
     if (!mnemonic) {
-      history.replace(usingExistingFlow ? paths.EXISTING_IMPORT : paths.CREATE_MNEMONIC);
+      navigate(usingExistingFlow ? paths.EXISTING_IMPORT : paths.CREATE_MNEMONIC, { replace: true });
     }
   }, []);
 
@@ -76,7 +77,7 @@ const CreateValidatorKeys = () => {
       selectedFolder,
     ).then(() => {
       setFolderLocation(selectedFolder);
-      history.replace(usingExistingFlow ? paths.FINISH_EXISTING : paths.FINISH_CREATE);
+      navigate(usingExistingFlow ? paths.FINISH_EXISTING : paths.FINISH_CREATE, { replace: true });
     }).catch((error) => {
       const errorMsg = ('stderr' in error) ? error.stderr : error.message;
       setGenerationError(errorMsg);
@@ -86,7 +87,7 @@ const CreateValidatorKeys = () => {
 
   const onBackClick = () => {
     setFolderLocation("");
-    history.goBack();
+    navigate(-1);
   };
 
   const onNextClick = () => {
@@ -108,7 +109,7 @@ const CreateValidatorKeys = () => {
       { creatingKeys ? (
         <Loader message="The duration of this process depends on how many keys you are generating and the performance of your computer.  Generating one key takes about 30 seconds.  Generating 100 keys may take about 10 minutes." />
       ) : (
-        <div className="tw-flex tw-flex-col tw-items-center tw-gap-4">
+        <div className="flex flex-col items-center gap-4">
           <Typography>Choose a folder where we should save your keys.</Typography>
 
           <FolderSelector onFolderSelect={onFolderSelect} />

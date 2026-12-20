@@ -1,2 +1,72 @@
-@tailwind components;
-@tailwind utilities;
+/*
+ * MUI's styles go in the "mui" layer (see enableCssLayer in App.tsx), which sits below "utilities"
+ * so Tailwind classes can override MUI component styles. Tailwind's preflight reset is left out on
+ * purpose: MUI's CssBaseline provides the base styles.
+ */
+@layer theme, base, mui, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  /* Replace the default palette entirely, as the v3 config did. */
+  --color-*: initial;
+  --color-cyan: cyan;
+  --color-gray: gray;
+  --color-transparent: transparent;
+  --color-gray1: #F1F6FE;
+  --color-gray2: #E3EBF7;
+  --color-gray3: #d0dae8;
+  --color-gray4: #ACBED5;
+  --color-darkGray: #A9A9A9;
+  --color-textDark: #0B1E58;
+  --color-primaryBlue: #3366FF;
+  --color-primaryBlueDark: #174BE6;
+  --color-darkBlue: #0f4c75;
+  --color-mediumBlue: #3282b8;
+  --color-lightBlue: #bbe1fa;
+  --color-white: #FFFFFF;
+  --color-red: #fa1e0e;
+  --color-lightGreen: #52b788;
+  --color-background: #1B262C;
+  --color-backgroundLight: #354D5A;
+  --color-buttonColor: #bbe1fa;
+  --color-buttonHover: #52b788;
+  --color-heading: #3282b8;
+  --color-mainContent: #d0dae8;
+  --color-mainContentAlert: #fa1e0e;
+  --color-black: #000000;
+  --color-disabledButton: #0f4c75;
+  --color-yellow: #FFA600;
+  --color-orange: #F2994A;
+
+  --text-xxs: 0.625rem;
+
+  --animate-LoaderSpin: LoaderSpin 2s linear infinite;
+  --animate-OnlinePulse: OnlinePulse 3s infinite;
+
+  @keyframes LoaderSpin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes OnlinePulse {
+    0% {
+      background-color: rgba(250, 30, 14, 0.7);
+      width: 0px;
+      height: 0px;
+    }
+    70% {
+      background-color: rgba(250, 30, 14, 0);
+      width: 50px;
+      height: 50px;
+      margin: -25px;
+    }
+    100% {
+      background-color: rgba(250, 30, 14, 0);
+      width: 60px;
+      height: 60px;
+      margin: -30px;
+    }
+  }
+}

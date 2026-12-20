@@ -1,6 +1,6 @@
 import { Button, Link, Typography } from "@mui/material";
 import { useContext, useEffect } from "react";
-import { useHistory } from "react-router-dom";
+import { useBlocker, useNavigate } from "react-router";
 
 import { BTECContext } from "../BTECContext";
 import WizardWrapper from "../components/WizardWrapper";
@@ -13,20 +13,23 @@ import { BTECFlow } from "../constants";
  */
 const FinishCredentialsGeneration = () => {
   const { folderLocation } = useContext(BTECContext);
-  const history = useHistory();
+  const navigate = useNavigate();
+
+  // On browser back, go back to main page and refresh to clear navigation history
+  const blocker = useBlocker(!!folderLocation);
 
   useEffect(() => {
     if (!folderLocation) {
-      history.replace("/");
+      navigate("/", { replace: true });
     }
-
-    // On browser back, go back to main page and refresh to clear navigation history
-    const unblock = history.block(() => {
-      unblock();
-      history.push("/");
-      window.location.reload();
-    });
   }, []);
+
+  useEffect(() => {
+    if (blocker.state === "blocked") {
+      window.location.hash = "#/";
+      window.location.reload();
+    }
+  }, [blocker.state]);
 
   /**
    * Will open a directory explorer where the credential change file was saved
@@ -53,11 +56,11 @@ const FinishCredentialsGeneration = () => {
       timelineItems={BTECFlow}
       title="Generate BLS to execution change"
     >
-      <div className="tw-flex tw-flex-col tw-mx-28">
+      <div className="flex flex-col mx-28">
         <Typography variant="body1" align="left">
           Your BLS to execution change file has been created here:{" "}
           <Link
-            display="inline"
+            sx={{ display: "inline" }}
             component="button"
             onClick={openKeyLocation}
           >
@@ -66,16 +69,16 @@ const FinishCredentialsGeneration = () => {
         </Typography>
 
 
-        <Typography className="tw-mt-16" variant="body1">
+        <Typography className="mt-16" variant="body1">
           There is a single file for this:
         </Typography>
-        <Typography className="tw-text-cyan">
+        <Typography className="text-cyan">
           BLS to execution file (ex. bls_to_execution_change-xxxxxxx.json)
         </Typography>
         <Typography variant="body2">
           This file contains your signature to add your withdrawal address on your validator(s). You can easily publish it on beaconcha.in website by using their <em>Broadcast Signed Messages</em> tool.
         </Typography>
-        <Typography className="tw-text-gray">
+        <Typography className="text-gray">
           Note: Your clipboard will be cleared upon closing this application.
         </Typography>
       </div>

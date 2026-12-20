@@ -1,6 +1,6 @@
 import { Button, Tooltip, Typography } from "@mui/material";
 import { useContext, useEffect, useMemo, useState } from "react";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 import { paths, tooltips } from "../constants";
 import { GlobalContext } from "../GlobalContext";
@@ -22,7 +22,7 @@ const Home = () => {
   const [createMnemonicSelected, setCreateMnemonicSelected] = useState(false);
   const [useExistingMnemonicSelected, setUseExistingMnemonicSelected] = useState(false);
 
-  let history = useHistory();
+  const navigate = useNavigate();
 
   const tabIndex = useMemo(() => showNetworkModal ? -1 : 1, [showNetworkModal]);
 
@@ -46,7 +46,7 @@ const Home = () => {
     if (!wasNetworkModalOpened) {
       handleOpenNetworkModal();
     } else {
-      history.push(paths.CREATE_MNEMONIC)
+      navigate(paths.CREATE_MNEMONIC)
     }
   };
 
@@ -68,17 +68,17 @@ const Home = () => {
     setShowReuseMnemonicModal(false);
     if (action === ReuseMnemonicAction.RegenerateKeys) {
 
-      history.push(paths.EXISTING_IMPORT);
+      navigate(paths.EXISTING_IMPORT);
     } else if (action === ReuseMnemonicAction.GenerateBLSToExecutionChange) {
 
-      history.push(paths.BTEC_IMPORT);
+      navigate(paths.BTEC_IMPORT);
     }
   };
 
   return (
-    <div className="tw-flex tw-flex-col tw-pt-8">
-      <div className="tw-pr-8 tw-text-right tw-w-full">
-        <span className="tw-text-gray tw-text-sm">Select Network:</span>{" "}
+    <div className="flex flex-col pt-8">
+      <div className="pr-8 text-right w-full">
+        <span className="text-gray text-sm">Select Network:</span>{" "}
         <Button
           color="primary"
           onClick={handleOpenNetworkModal}
@@ -88,35 +88,35 @@ const Home = () => {
         </Button>
       </div>
 
-      <div className="tw-flex tw-flex-col tw-items-center tw-mt-4">
-        <Typography className="tw-text-4xl tw-mb-5" variant="h1">Welcome!</Typography>
+      <div className="flex flex-col items-center mt-4">
+        <Typography className="text-4xl mb-5" variant="h1">Welcome!</Typography>
 
         <KeyIcon />
 
-        <Typography className="tw-mt-2">Your key generator for staking on Ethereum.</Typography>
+        <Typography className="mt-2">Your key generator for staking on Ethereum.</Typography>
         <Typography>
           You should run this tool{" "}
           <Tooltip title={tooltips.OFFLINE}>
-            <span className="tw-underline">offline</span>
+            <span className="underline">offline</span>
           </Tooltip>{" "}
           for your own security.
         </Typography>
 
-        <div className="tw-mt-5">
+        <div className="mt-5">
           <div>
-            <span className="tw-text-gray">Github:</span>{" "}
-            <span className="tw-text-sm">https://github.com/stake-house/wagyu-key-gen</span>
+            <span className="text-gray">Github:</span>{" "}
+            <span className="text-sm">https://github.com/stake-house/wagyu-key-gen</span>
           </div>
           <div>
-            <span className="tw-text-gray">Support:</span>{" "}
-            <span className="tw-text-sm">https://dsc.gg/ethstaker</span>
+            <span className="text-gray">Support:</span>{" "}
+            <span className="text-sm">https://dsc.gg/ethstaker</span>
           </div>
         </div>
 
         <Button
           variant="contained"
           color="primary"
-          className="tw-mt-5"
+          className="mt-5"
           onClick={handleCreateNewMnemonic}
           tabIndex={tabIndex}
         >
@@ -125,7 +125,7 @@ const Home = () => {
 
         <Tooltip title={tooltips.IMPORT_MNEMONIC}>
           <Button
-            className="tw-text-gray tw-mt-2"
+            className="text-gray mt-2"
             size="small"
             onClick={handleUseExistingMnemonic}
             tabIndex={tabIndex}

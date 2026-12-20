@@ -14,8 +14,8 @@ import {
 import { OpenDialogOptions } from "electron/common";
 import { accessSync, constants } from "fs";
 import path from "path";
-import { isAddress } from 'web3-utils';
 
+import { isAddress } from './AddressUtils';
 import {
   doesDirectoryExist,
   findFirstFile,
@@ -93,8 +93,8 @@ app.on("ready", () => {
   /**
    * Will grab the provide text and copy to the cipboard
    */
-  ipcMain.on('clipboardWriteText', (evt, ext, type) => {
-    clipboard.writeText(ext, type);
+  ipcMain.on('clipboardWriteText', async (evt, text: string) => {
+    await clipboard.writeText(text);
   });
 
   /**
@@ -139,7 +139,7 @@ app.on("ready", () => {
     return await findFirstFile(...args);
   });
   ipcMain.handle('isAddress', async (event, ...args: Parameters<typeof isAddress>) => {
-    return await isAddress(...args);
+    return isAddress(...args);
   });
 
   /**
